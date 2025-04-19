@@ -17,6 +17,8 @@
 > *After installing above dependencies with specific versions worked for me.*
 > 
 
+내 문제와 비슷한 사례를 찾았는데, 패키지를 다운그레이드하니 문제가 해결되었다는 내용이었다.
+
 본래 내가 사용하던 패키지 종속성은 다음과 같았다.
 
 ```json
