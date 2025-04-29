@@ -35,7 +35,7 @@
 
 기본적인 navigation 구조를 작성한 뒤에 시뮬레이터를 동작시켜 보았다. Windows에서는 문제없이 동작했으나, Android에서는 위와 같은 에러가 발생했다.
 
-`@react-navigation/stack` 라이브러리가 내부적으로 의존하는 패키지를 우리 프로젝트에서 찾을 수 없어 발생한 문제였다. npm에서 확인할 수 있는 해당 라이브러리가 요구하는 peerDependency는 아래와 같다.
+`@react-navigation/stack` 라이브러리가 내부적으로 의존하는 패키지를 우리 프로젝트에서 찾을 수 없어 발생한 문제였다. npm에서 확인한 해당 라이브러리가 요구하는 peerDependency는 아래와 같았다.
 
 ```tsx
  "peerDependencies": {
