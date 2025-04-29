@@ -1,8 +1,8 @@
 ## Navigator 요구사항
 
-가능하다면 Android, iOS, Windows, MacOS 네 플랫폼에서 일관적으로 동작할 수 있는 navigator를 찾아야 했다. `react-navigation`은 이 요구사항에 가장 근접한 라이브러리였다.
+가능하다면 Android, iOS, Windows, MacOS 네 플랫폼에서 일관적으로 동작할 수 있는 navigator를 찾아야 했다. 조사한 바에 의하면 `react-navigation`은 이 요구사항에 가장 근접한 라이브러리로, 네 플랫폼과 모두 호환된다. 
 
-조사 결과, `react-navigation`은 네 개의 플랫폼과 모두 호환되며, 프로젝트에 적용한 패키지 버전은 아래와 같다.
+추가적으로 우리 프로젝트와 conflict가 발생하지 않는 패키지 버전을 조사했고, 이는 다음과 같다.
 
 ```tsx
 "@react-navigation/native": "^7.1.6",
