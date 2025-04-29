@@ -49,3 +49,11 @@
 ```
 
 위 peerDependency 중 누락되었던 것들을 우리 프로젝트에 설치하니 문제가 해결되었다.
+
+## iOS, MacOS에서의 런타임 에러
+
+![image](https://github.com/user-attachments/assets/7c9acd43-74d7-4d52-bc10-23c5e7dc8a86)
+
+ pod가 package.json 업데이트로 생긴 변경사항을 알지 못해 생긴 문제였다.
+
+ios, macos 디렉토리에서 `pod install` 해주니 해결되었다.
