@@ -83,7 +83,9 @@ import someIcon from './someIcon.svg';
 1. svg 내부 속성(color, size, etc.)을 JS를 통해 편집할 수 없다.
 2. `<Image>` 컴포넌트가 네이티브 이미지 라이브러리로 비트맵을 디코딩해 그리므로, 복잡한 svg나 svg 기반의 애니메이션을 렌더링할 때 오버헤드가 발생한다.
 
-`react-native-svg`는 네이티브(ViewManager) 쪽에 `<RNSVGSvg>`, `<RNSVGPath>` 같은 원시 컴포넌트를 등록하고, JS 레이어의 `<Svg>`/`<Path>` 호출을 **JSI/Bridge**를 거쳐 네이티브 뷰로 매핑한다. 이러한 방식으로 본래의 한계를 극복했다.
+`react-native-svg`는 네이티브 쪽에 <RNSVGSvg>, <RNSVGPath> 같은 원시 컴포넌트를 등록한 뒤, JSX에서 <Svg>나 <Path>를 호출하면 JSI/Bridge를 통해 해당 네이티브 컴포넌트를 렌더링하도록 연결한다.
+
+위 방식으로 본래의 한계를 극복한다.
 
 1. 자체 컴포넌트(`<Svg>`, `<Circle>`, `<Path>`)를 통해 svg를 처리함으로써 개발자가 JS를 통해 svg 속성을 변경할 수 있게 한다.
 2. 런타임에 벡터 그래픽을 직접 그리고, Animated API와 결합한 SVG 애니메이션 또한 지원한다.
