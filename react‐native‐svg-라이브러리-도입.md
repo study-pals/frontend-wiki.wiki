@@ -90,7 +90,7 @@ import someIcon from './someIcon.svg';
 1. 자체 컴포넌트(`<Svg>`, `<Circle>`, `<Path>`)를 통해 svg를 처리함으로써 개발자가 JS를 통해 svg 속성을 변경할 수 있게 한다.
 2. 런타임에 벡터 그래픽을 직접 그리고, Animated API와 결합한 SVG 애니메이션 또한 지원한다.
 
-위 내용은 `react-native-svg` 도입에 충분한 근거가 된다고 생각하였다. 라이브러리를 설치하기 위해서는 다음의 단계를 따른다.
+상술한 내용은 `react-native-svg` 도입에 충분한 근거가 된다고 생각하였다. 라이브러리를 설치하기 위해서는 다음의 단계를 따른다.
 
 ```bash
 npm install react-native-svg
