@@ -2,7 +2,7 @@
 
 앱 내에서 svg 이미지를 사용하기 위한 설정이 필요했다. 관련 정보를 수집하였고, 조사 결과 `react-native-svg`가 가장 신뢰도 있는 라이브러리인 듯했다.
 
-## React가 `<svg>`를 처리하는 방법(Web)
+## React가 `<svg>`를 처리하는 방법(Web 환경)
 
 리액트는 `<svg>` 태그를 만났을 때, `document.createElementNS()`를 내부적으로 호출하여 SVG 네임스페이스로 요소를 생성한다.
 
