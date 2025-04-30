@@ -85,7 +85,7 @@ import someIcon from './someIcon.svg';
 
 `react-native-svg`는 네이티브 쪽에 `<RNSVGSvg>`, `<RNSVGPath>` 같은 원시 컴포넌트를 등록한 뒤, JSX에서 `<Svg>`나 `<Path>` 같은 라이브러리 자체 컴포넌트를 호출하면 JSI/Bridge를 통해 해당 네이티브 컴포넌트를 렌더링하도록 연결한다.
 
-위 방식으로 본래의 한계를 극복한다.
+위 방식을 통해 본래의 한계를 다음과 같이 극복할 수 있다.
 
 1. 자체 컴포넌트(`<Svg>`, `<Circle>`, `<Path>`)를 통해 svg를 처리함으로써 개발자가 JS를 통해 svg 속성을 변경할 수 있게 한다.
 2. 런타임에 벡터 그래픽을 직접 그리고, Animated API와 결합한 SVG 애니메이션 또한 지원한다.
