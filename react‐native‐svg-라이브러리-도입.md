@@ -68,21 +68,27 @@ ArrowLeft.displayName = 'ArrowLeft';
 
 ## `react-native-svg`의 역할
 
-순수 React는 웹 브라우저 환경(DOM) 아래에서 동작한다는 전제를 가지므로, 위와 같이 내부적으로 DOM API를 호출하는 방식으로 svg를 브라우저에 렌더링한다. 하지만 React-Native는 브라우저 환경에서 실행되지 않으므로 다른 방법이 필요하고 이는 아래와 같다.
+순수 React는 웹 브라우저 환경(DOM) 아래에서 동작한다는 전제를 가지므로, 위와 같이 내부적으로 DOM API를 호출하는 방식으로 svg를 브라우저에 렌더링한다. 하지만 React-Native는 브라우저 환경에서 실행되지 않으므로 다른 방법이 필요하다.
 
-React-Native에서 Metro 번들러는 기본적으로 SVG를 정적 에셋으로 간주한다. 따라서 RN는  `<svg>` 태그를 만나게 되면 이를 단순히 정적 source를 가진 `<Image>` 컴포넌트로 렌더링하게 된다.
+React-Native에서 Metro 번들러는 기본적으로 svg를 정적 에셋으로 간주한다. 따라서 svg를 렌더링하기 위해 개발자는 아래와 같이 `<Image>` 컴포넌트에 svg path를 uri로 제공하는 방식으로 작성해야 한다.
+
+```tsx
+import someIcon from './someIcon.svg';
+
+<Image source={someIcon} style={{ width: 24, height: 24 }} />
+```
 
 하지만 이 방식은 다음과 같은 한계가 존재한다.
 
 1. svg 내부 속성(color, size, etc.)을 JS를 통해 편집할 수 없다.
-2. 렌더링 시마다 네이티브가 bitmap을 디코딩하여 그리므로, 오버헤드가 존재한다.
+2. `<Image>` 컴포넌트가 네이티브 이미지 라이브러리로 비트맵을 디코딩해 그리므로, 복잡한 svg나 svg 기반의 애니메이션을 렌더링할 때 오버헤드가 발생한다.
 
 `react-native-svg`는 네이티브(ViewManager) 쪽에 `<RNSVGSvg>`, `<RNSVGPath>` 같은 원시 컴포넌트를 등록하고, JS 레이어의 `<Svg>`/`<Path>` 호출을 **JSI/Bridge**를 거쳐 네이티브 뷰로 매핑한다. 이러한 방식으로 본래의 한계를 극복했다.
 
 1. 자체 컴포넌트(`<Svg>`, `<Circle>`, `<Path>`)를 통해 svg를 처리함으로써 개발자가 JS를 통해 svg 속성을 변경할 수 있게 한다.
 2. 런타임에 벡터 그래픽을 직접 그리고, Animated API와 결합한 SVG 애니메이션 또한 지원한다.
 
-`react-native-svg`를 설치하기 위해 다음의 단계를 따른다.
+위 내용은 `react-native-svg` 도입에 충분한 근거가 된다고 생각하였다. 라이브러리를 설치하기 위해서는 다음의 단계를 따른다.
 
 ```bash
 npm install react-native-svg
