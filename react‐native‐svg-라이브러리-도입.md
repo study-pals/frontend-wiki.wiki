@@ -68,7 +68,7 @@ ArrowLeft.displayName = 'ArrowLeft';
 
 ## `react-native-svg`의 역할
 
-순수 React는 웹 브라우저 환경(DOM) 아래에서 동작한다는 전제를 가지므로, 위와 같이 내부적으로 DOM API를 호출하는 방식으로 svg를 브라우저에 렌더링한다. 하지만 React-Native는 브라우저 환경에서 실행되지 않으므로 다른 방법이 필요하다.
+순수 React는 웹 브라우저 환경(DOM) 아래에서 동작한다는 전제를 가지므로, 내부적으로 DOM API를 호출하는 방식으로 svg를 브라우저에 렌더링한다. 하지만 React-Native는 브라우저 환경에서 실행되지 않으므로 다른 방법이 필요하다.
 
 React-Native에서 Metro 번들러는 기본적으로 svg를 정적 에셋으로 간주한다. 따라서 svg를 렌더링하기 위해 개발자는 아래와 같이 `<Image>` 컴포넌트에 svg path를 uri로 제공하는 방식으로 작성해야 한다.
 
