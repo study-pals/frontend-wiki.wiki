@@ -8,7 +8,7 @@
 
 이전 프로젝트(*언제만나*)에서는 svg를 처리하기 위해 외부 라이브러리를 사용하지 않고, svg 이미지를 파싱하여 리액트가 인식할 수 있는 형태로 바꾸어주는 transformer 스크립트를 직접 작성하여 svg 이미지를 전처리했었다.
 
-아래는 그 커스텀 transformer 스크립트를 사용하여 svg 파일을 React가 처리할 수 있도록 변환한 예시이다.
+아래는 그 커스텀 transformer 스크립트를 사용하여 svg 파일을 React가 처리할 수 있는 형태로 변환한 예시이다.
 
 ```tsx
 // Before: bare svg file
