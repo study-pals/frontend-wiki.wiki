@@ -19,7 +19,7 @@ React native에서는 체크박스 컴포넌트를 제공하지 않아, 커스�
 RN 커뮤니티에서 상위 두 개의 체크박스 라이브러리를 조사했다.
 
 ## `react-native-bouncy-checkbox`
-
+https://github.com/WrathChaos/react-native-bouncy-checkbox
 - ⭐ 840 github stars
 
 졸업 프로젝트에 사용했던 체크박스 컴포넌트이다.
@@ -27,7 +27,7 @@ RN 커뮤니티에서 상위 두 개의 체크박스 라이브러리를 조사�
 하지만 원형 체크박스만 제공되고, 박스 형태는 제공하지 않아 선택하지 않았다.
 
 ## **`react-native-checkbox-reanimated`**
-
+https://github.com/craftzdog/react-native-checkbox-reanimated
 - ⭐ 180 github stars
 
 필요한 스펙을 모두 갖춘 패키지였으므로 프로젝트에 적용해보기로 했다.
@@ -82,6 +82,8 @@ windows 환경에서 번들링 중 문제가 발생한 것인지, 아니면 컴�
 
 ## `react-native-community/checkbox`
 
+https://github.com/react-native-checkbox/react-native-checkbox
+- ⭐ 377 github stars
 Android, iOS, Windows를 공식 지원하는 체크박스 라이브러리이다.
 
 하지만 프로젝트에 적용 후 Windows 빌드에 실패했다.
@@ -99,13 +101,12 @@ Success: No auto-linking changes necessary. (632ms)
 만약 Windows에서의 위 문제를 해결한다 해도, macos는 지원 목록에서 찾아볼 수 없으므로 macos 환경에서도 여전히 문제가 생길 소지가 있다. 다른 패키지를 찾아보기로 했다.
 
 ## `@futurejj\react-native-checkbox`
-
+- ⭐ 5 github stars
 https://github.com/JairajJangle/react-native-checkbox
 
 생성된지 얼마 안 된(현 시점에서 2주 전쯤) 마이너한 패키지이지만, 애니메이션이 꽤 잘 구현되어 있어 적용을 시도해보았다. 결론부터 말하면 실패했고, 그 이유는 아래와 같다.
 
 ![image](https://github.com/user-attachments/assets/3cbe6162-92d7-456c-afd7-2c4320961412)
-
 
 `getStyles` 함수의 모듈을 import하지 못한 것으로 보이는데, 아마 상대 경로 문제일 것으로 보인다. 문제의 코드는 아래와 같다.
 
