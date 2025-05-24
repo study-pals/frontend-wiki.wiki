@@ -1,3 +1,11 @@
+# 요구사항
+
+우리 프로젝트에는 아래 네 가지 형태의 체크박스가 존재하며, 이들을 구현 가능해야 한다.
+
+![image](https://github.com/user-attachments/assets/a2c9f165-100a-4dc0-8610-d3fa27c4d9b3)
+
+# 체크박스 라이브러리 조사
+
 React native에서는 체크박스 컴포넌트를 제공하지 않아, 커스텀 라이브러리를 사용해야 한다.
 
 > https://reactnative.dev/docs/checkbox
@@ -9,10 +17,6 @@ React native에서는 체크박스 컴포넌트를 제공하지 않아, 커스�
 > 
 
 RN 커뮤니티에서 상위 두 개의 체크박스 라이브러리를 조사했다.
-
-우리 프로젝트에는 아래 네 가지 형태의 체크박스가 존재하며, 이들을 구현 가능해야 한다.
-
-![image](https://github.com/user-attachments/assets/a2c9f165-100a-4dc0-8610-d3fa27c4d9b3)
 
 ## `react-native-bouncy-checkbox`
 
