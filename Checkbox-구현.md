@@ -2,7 +2,7 @@
 
 우리 프로젝트에는 아래 네 가지 형태의 체크박스가 존재하며, 이들을 구현 가능해야 한다.
 
-![image](https://github.com/user-attachments/assets/a2c9f165-100a-4dc0-8610-d3fa27c4d9b3)
+![image](https://github.com/user-attachments/assets/73a9a615-bc8c-41ca-b06c-9a012886816e)
 
 # 체크박스 라이브러리 조사
 
