@@ -68,7 +68,7 @@ windows 환경에서 번들링 중 문제가 발생한 것인지, 아니면 컴�
 
 ### 실패 원인: react-native-reanimated의 윈도우 미지원 문제
 
-좀더 조사해보니, `react-native-reanimated` 는 윈도우 및 macos를 지원하지 않는다는 사실을 발견했다..
+좀더 조사해보니, `react-native-reanimated` 는 윈도우를 지원하지 않는다는 사실을 발견했다..
 
 > https://docs.swmansion.com/react-native-reanimated/docs/guides/troubleshooting/?utm_source=chatgpt.com
 > 
