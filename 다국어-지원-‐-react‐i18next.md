@@ -102,7 +102,7 @@ export default translationKO;
 
 ## 컴포넌트로 추상화하기
 
-컴포넌트 내에서 라이브러리를 사용하는 방법은 다음과 같다.
+앱 내에서 라이브러리를 사용하는 방법은 다음과 같다.
 
 ```tsx
 const { t } = useTranslation();
