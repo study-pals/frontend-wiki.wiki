@@ -145,7 +145,7 @@ export type KeyWithNamespace = { [NS in I18nNamespaces]: `${NS}.${KeysForNS<NS>}
 ```
 
 ```tsx
-// @components/TText
+// components/TText
 type Describable = string | number | null | undefined;
 interface TTextProps extends TextProps {
   tKey: KeyWithNamespace;
