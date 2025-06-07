@@ -123,7 +123,7 @@ const TText = ({ tKey, values, ...rest }) => {
 
 앱에 수많은 텍스트가 존재하므로, 프로젝트가 커지면 텍스트에 대한 키값을 관리하기 쉽지 않을 것이다.
 
-따라서 아래 이미지와 같이 키값을 type-safe하게 사용할 수 있도록 키값에 대한 타입 정의를 추가했다.
+따라서 아래 이미지처럼 키값을 type-safe하게 사용할 수 있도록 키값에 대한 타입 정의를 추가했다.
 
 ![image](https://github.com/user-attachments/assets/0c183e86-15c2-4e20-ab15-3836a330083d)
 
