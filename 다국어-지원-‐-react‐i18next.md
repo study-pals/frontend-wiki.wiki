@@ -129,9 +129,9 @@ const TText = ({ tKey, values, ...rest }) => {
 
 현재 내가 작성한 코드에서 resources 객체는 다음과 같은 구조로 정의된다.
 
-`typeof resources = {language}.translation.{screen}.{key}`
+`resources.{language}.translation.{screen}.{key}`
 
-ex) `ko.translation.home.welcome`
+ex) `resources.ko.translation.home.welcome`
 
 위 구조에서 `{screen}.{key}` 부분이 사실상의 키값이므로, 이 부분에 대한 타입을 정의하여 TText 컴포넌트에서 사용하였다.
 
