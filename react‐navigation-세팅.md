@@ -11,7 +11,7 @@
 "@react-navigation/drawer": "7.3.9"
 ```
 
-- `@react-navigation/drawer` 가 macos 환경에서 동작하지 않는다는 이슈를 발견했다. 추후 이 문제가 해결되지 않았는지 직접 확인해 본 뒤에, 해결되지 않았다면 이에 대한 대책을 마련해야 할 듯하다.
+- `@react-navigation/drawer` 가 macos 환경에서 동작하지 않는다는 이슈를 발견했다. 추후 이 문제가 해결되었는지 직접 확인해 본 뒤에, 해결되지 않았다면 이에 대한 대책을 마련해야 할 듯하다.
     
     ref - https://www.reddit.com/r/reactnative/comments/17y6vxx/reactnavigation_on_macos/
     
