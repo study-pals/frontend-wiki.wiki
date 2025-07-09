@@ -133,7 +133,7 @@ const PortalComponent = ({
 ...
 ```
 
-라이브러리 구현 중 일부를 살펴보겠다. 개발자가 `handleOnMount`를 포탈 컴포넌트에 넘기면, 포탈은 마운트 시점에 `handleOnMount`를 실행한다. 반면 개발자가 `handleOnMount`를 넘기지 않았다면 사전 정의된 `addUpdatePortal` 을 실행한다. 따라서 개발자가 `handleOnMount` 함수를 구현할 때 콜백으로 넘어오는 `mount` (=`addUpdatePortal`) 함수를 내부적으로 호출해주지 않는다면, 해당 포탈은 PortalProvider에 등록되지 않을 것이 자명하다.
+라이브러리 구현 중 일부를 살펴보겠다. 개발자가 `handleOnMount`를 포탈 컴포넌트에 넘기면, 포탈은 마운트 시점에 `handleOnMount`를 실행한다. 반면 개발자가 `handleOnMount`를 넘기지 않았다면 사전 정의된 `addUpdatePortal` 을 실행한다. 따라서 개발자가 `handleOnMount` 함수를 구현할 때 콜백으로 넘어오는 `mount` (=`addUpdatePortal`) 함수를 내부적으로 호출해주지 않는다면, 해당 포탈은 PortalProvider에 등록되지 않을 것임이 자명하다.
 
 하지만 실제로는 `handleOnMount` 에서 `mount`를 호출해주지 않아도 포탈은 정상 렌더링되었다. 그 이유는 `handleOnUpdate`에서 `handleOnMount`와 동일한 로직을 수행하고 있기 때문이었다.
 
