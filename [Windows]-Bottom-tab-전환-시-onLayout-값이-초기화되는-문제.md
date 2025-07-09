@@ -104,7 +104,7 @@ const Backdrop = ({ ... }) => {
 
 디버깅을 수행하다가 얼떨결에 해결 방법을 찾았다.
 
-`@gorhom/portal` 에서 Portal 컴포넌트의 마운트 및 언마운트를 개발자가 제어할 수 있도록 하는 `(mount)=>handleOnMount`, `(unmount)=>handleOnUnmount` API를 제공하는데, `(unmount)=>handleOnUnmount`에서 `unmount` 콜백을 호출하지 않도록 하면 문제가 발생하지 않았다.
+`@gorhom/portal` 에서 Portal 컴포넌트의 마운트 및 언마운트 시점을 개발자가 제어할 수 있도록 하는 `(mount)=>handleOnMount`, `(unmount)=>handleOnUnmount` API를 제공하는데, `(unmount)=>handleOnUnmount`에서 `unmount` 콜백을 호출하지 않도록 하면 문제가 발생하지 않았다.
 
 하지만 단순히 Portal의 unmount를 호출하지 않도록 처리하면, Backdrop이 언마운트/마운트될 때마다 가상 DOM에 컴포넌트가 쌓여 성능 저하의 원인이 되거나 예상치 못한 버그를 발생시킬 수 있을 것이다. 문제를 덮어두기보다는 근본적인 원인을 찾아 해결하고자 했다.
 
