@@ -138,6 +138,7 @@ const PortalComponent = ({
 하지만 실제로는 `handleOnMount` 에서 `mount`를 호출해주지 않아도 포탈은 정상 렌더링되었다. 그 이유는 `handleOnUpdate`에서 `handleOnMount`와 동일한 로직을 수행하고 있기 때문이었다.
 
 ```tsx
+// portal.tsx
   const handleOnUpdate = useCallback(() => {
     if (_providedHandleOnUpdate) {
       _providedHandleOnUpdate(() => addUpdatePortal(name, children));
