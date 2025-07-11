@@ -184,7 +184,7 @@ BottomNavHeader에 들어간 Icon이 **react-native-svg 기반**인데, Windows�
 일단 임시 해결책으로 windows 환경에서는 Icon 사용 시 Pressable로 Svg를 감싸 사용하도록 조치하였다.
 
 ```tsx
-// @components/Icon/index.windows.tsx
+// src/components/Icon/index.windows.tsx
 import { Icon } from "@/types";
 import { Alert, Pressable } from "react-native";
 import { SvgProps } from "react-native-svg";
