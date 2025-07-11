@@ -21,7 +21,7 @@ RootStackNavigator
 Stack.Screen -> 다른 Stack.Screen : 문제 없음
 Stack.Screen -> BottomTab.Screen: 문제 없음
 BottomTab.Screen → BottomTab.Screen: 문제 없음
-**BottomTab.Screen → Stack.Screen: 앱 crash**
+BottomTab.Screen → Stack.Screen: 앱 crash
 ```
 
 BottomTab 에서 외부 Stack.Screen으로 navigate할 때에만 문제가 발생한다. 여기서 두 가지 가능성을 떠올릴 수 있었다.
