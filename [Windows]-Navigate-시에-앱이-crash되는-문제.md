@@ -29,7 +29,7 @@ BottomTab 에서 외부 Stack.Screen으로 navigate할 때에만 문제가 발�
 1. Windows 환경에서 Nested Navigation 구조를 사용할 때, 하위 Navigator에서 상위 Navigator로 navigate 시 문제가 발생한다.
 2. BottomTabNavigator에서 StackNavigator로 navigate 시 모종의 이유(아마 내부 구현 차이)로 인해 문제가 발생한다.
 
-BottomTabNavigator를 StackNavigator로 대체한 뒤 디버깅해 보았을 때에는 문제가 생기지 않았다. 따라서 **2)**의 문제인 것을 알 수 있다.
+BottomTabNavigator를 StackNavigator로 대체한 뒤 디버깅해 보았을 때에는 문제가 생기지 않았다. 따라서 2)의 문제인 것을 알 수 있다.
 
 위 정보를 토대로 GPT에게 질문해 보았다.
 
