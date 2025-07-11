@@ -64,7 +64,8 @@ BottomTabNavigator를 StackNavigator로 대체한 뒤 디버깅해 보았을 때
 하지만 Bottom Tab이 내부적으로 `react-native-screens`를 사용하는 것 때문에 발생하는 문제라면, 애초에 Bottom tab을 렌더할 때 문제가 발생해야 하지 않겠는가? 하지만 지금 문제는 BottomTab.Screen → Stack.Screen 로 navigate할 때에만 발생하고 있다. 위 의문을 포함하여 다시 질문해 보았다.
 
 > *GPT o3*
-**윈도우에서 BottomTab.Screen → Stack.Screen 전환 순간에만 `requireNativeComponent('RNSScreenStackHeaderConfig')`가 호출**됩니다. `enableScreens(false)`는 `<Screen>` 계열만 뷰로 대체하지만 **헤더 설정 컴포넌트(`RNSScreenStackHeaderConfig`)까지는 무력화하지 못합니다**. 이 네이티브 뷰가 Windows 빌드에 없으니 UIManager가 예외를 던지고 즉시 크래시가 발생합니다. BottomTab 자체·탭 간 전환은 헤더 컴포넌트를 쓰지 않아 초기 렌더링은 정상입니다.
+>
+>**윈도우에서 BottomTab.Screen → Stack.Screen 전환 순간에만 `requireNativeComponent('RNSScreenStackHeaderConfig')`가 호출**됩니다. `enableScreens(false)`는 `<Screen>` 계열만 뷰로 대체하지만 **헤더 설정 컴포넌트(`RNSScreenStackHeaderConfig`)까지는 무력화하지 못합니다**. 이 네이티브 뷰가 Windows 빌드에 없으니 UIManager가 예외를 던지고 즉시 크래시가 발생합니다. BottomTab 자체·탭 간 전환은 헤더 컴포넌트를 쓰지 않아 초기 렌더링은 정상입니다.
 > 
 > 
 > 탭에서 스택으로 푸시될 때 React Navigation이 헤더 트랜지션용
@@ -165,7 +166,8 @@ const BottomNavHeader = () => {
 결론적으로 문제는 SVG 렌더링에서 발생한 것이었다… BottomNavHeader 컴포넌트에서 svg를 렌더링하는 컴포넌트 (`<Button.Icon />`)들을 모두 제거하니 문제가 발생하지 않았다. 관련하여 알려진 이슈가 있는지 GPT로 조사했다.
 
 > *GPT o3*
-BottomNavHeader에 들어간 Icon이 **react-native-svg 기반**인데, Windows용 `react-native-svg`는 네비게이션으로 화면이 교체될 때 해당 SVG 뷰를 제대로 해제하지 못해 `winrt::hresult_invalid_argument` 예외를 일으키는 알려진 이슈가 있어 앱이 바로 종료됩니다.
+>
+>BottomNavHeader에 들어간 Icon이 **react-native-svg 기반**인데, Windows용 `react-native-svg`는 네비게이션으로 화면이 교체될 때 해당 SVG 뷰를 제대로 해제하지 못해 `winrt::hresult_invalid_argument` 예외를 일으키는 알려진 이슈가 있어 앱이 바로 종료됩니다.
 > 
 > 
 > [[GitHub](https://github.com/microsoft/react-native-windows/issues/14177)](https://github.com/microsoft/react-native-windows/issues/14177)
@@ -179,9 +181,9 @@ BottomNavHeader에 들어간 Icon이 **react-native-svg 기반**인데, Windows�
 
 그러나 화면 전환 시 네이티브 단에서 SVG를 언마운트하지 못해 생기는 문제라면, svg가 포함된 화면이라면 화면 전환 시 전부 crash돼야 한다. 하지만 SettingsScreen에서 svg 버튼을 사용하고 있는데, 이 화면에서 다른 화면으로 전환될 때 크래시가 발생하지 않았었다.
 
-디버깅 중 우연히 발견한 현상인데, 이상하게도 Svg 컴포넌트를 Pressable로 감싸고 onPress를 전달하면 렉은 걸리지만 crash가 발생하지 않는다.
+그 이유를 알아보기 위해 디버깅하다가 발견한 현상인데, 이상하게도 Svg 컴포넌트를 Pressable 혹은 TouchableOpacity로 감싸고 해당 컴포넌트에 onPress를 전달하면 crash가 발생하지 않는다.
 
-일단 임시 해결책으로 windows 환경에서는 Icon 사용 시 Pressable로 Svg를 감싸 사용하도록 조치하였다.
+정확한 원인을 파악하지는 못했으나, 이미 이 문제에 너무 많은 시간을 투자했기 때문에 일단 임시 해결책으로 windows 환경에서는 Icon 사용 시 Pressable로 Svg를 감싸 사용하도록 조치하였다.
 
 ```tsx
 // src/components/Icon/index.windows.tsx
