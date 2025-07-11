@@ -2,8 +2,6 @@
 
 BottomSheet의 상하 이동을 제어하기 위해 `Animated.View`의 높이를 `onLayout`으로 측정하고, 해당 높이만큼 y좌표를 위아래로 translate하도록 애니메이션을 구성했다.
 
-이때 Windows 환경에서 문제가 발생했다. 첫 렌더 시에는 문제없이 동작하지만, 바텀 탭 전환  이후에 BottomSheet의 애니메이션 속도가 비정상적으로 빨라지는 문제가 있었다.
-
 ```tsx
 const BottomSheet = ({ ... }) => {
   const containerHeightRef = useRef(Dimensions.get('screen').height);
@@ -28,7 +26,7 @@ const BottomSheet = ({ ... }) => {
     <Backdrop>
       <Animated.View
         onLayout={onContainerLayout}
-        style={popupAnimatedStyle]}
+        style={popupAnimatedStyle}
       >
         {children}
       </Animated.View>
@@ -37,9 +35,12 @@ const BottomSheet = ({ ... }) => {
 };
 ```
 
+이때 Windows 환경에서 문제가 발생했다. 첫 렌더 시에는 문제없이 동작하지만, 바텀 탭 전환  이후에 BottomSheet의 애니메이션 속도가 비정상적으로 빨라지는 문제가 있었다.
+
 ## 원인 파악하기
 
-`onLayout`으로 측정한 height가 바텀 탭 전환 이후에, useRef 초깃값으로 할당해 줬던 `Dimensions.get('screen').height`로 고정되는 것이 원인이었다. ref에 저장되어 있어야 할 값이 초깃값으로 대체되고 있으므로, 탭 전환 시에 BottomSheet 컴포넌트가 언마운트되고 있을 가능성이 있었다. 이를 확인하기 위해 `useEffect`의 cleanup 함수에 Alert를 띄워 디버깅해 보았다.
+`onLayout`으로 측정한 height가 바텀 탭 전환 이후에, useRef 초깃값으로 할당해 줬던 `Dimensions.get('screen').height`로 고정되는 것이 원인이었다. 바텀시트의 높이가 전체 스크린 높이로 설정되어 상하 이동 애니메이션이 비정상적으로 빠르게 보였던 것이다.
+ref에 저장되어 있어야 할 값이 초깃값으로 대체되고 있으므로, 탭 전환 시에 BottomSheet 컴포넌트가 언마운트되고 있을 가능성이 있었다. 이를 확인하기 위해 `useEffect`의 cleanup 함수에 Alert를 띄워 디버깅해 보았다.
 
 ```tsx
   // BottomSheet.tsx
@@ -54,7 +55,7 @@ const BottomSheet = ({ ... }) => {
 
 테스트 결과, Android에서는 탭 전환 시 Alert가 발생하지 않으나 Windows 환경에서는 탭 전환 시에 Alert가 발생하는 것을 확인할 수 있었다. 이는 Windows 환경에서 탭 전환 시 컴포넌트의 언마운트가 발생한다는 것을 의미한다.
 
-관련된 이슈를 조사해본 결과, 나와 비슷한 이슈를 발견할 수 있었다.
+관련하여 조사해본 결과, 나와 비슷한 이슈를 발견할 수 있었다.
 
 > https://github.com/react-navigation/react-navigation/issues/12172
 > 
