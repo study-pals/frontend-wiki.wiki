@@ -158,7 +158,7 @@ https://hot-updater.dev/guide/providers/2_cloudflare
 
 ### app version 방식
 
-**app version 방식**도 기본적인 앱 업데이트 로직은 fingerprint와 동일하다. 다만만 네이티브 코드를 해시하여 fingerprint를 생성하는 대신, 개발자가 직접 관리하는 앱 버전을 통해 OTA 대상을 구분한다.
+**app version 방식**도 기본적인 앱 업데이트 로직은 fingerprint와 동일하다. 다만 네이티브 코드를 해시하여 fingerprint를 생성하는 대신, 개발자가 직접 관리하는 앱 버전을 통해 OTA 대상을 구분한다.
 
 ### 나의 선택: fingerprint 방식
 
