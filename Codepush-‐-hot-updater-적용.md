@@ -136,7 +136,7 @@ npm i -D hot-updater
 npx hot-updater init
 ```
 
-`hot-updater`는 init 시에 대화형 cli를 제공하여 수월하게 init을 끝마칠 수 있었다. 이후 cli의 지시만 잘 따라가면 init이 완료되고, 프로젝트 루트에 .env와 hot-updater.ts 파일이 생성된다.
+`hot-updater`는 init 시에 대화형 cli를 제공하여 수월하게 init을 끝마칠 수 있었다. 이후 cli의 지시만 잘 따라가면 init이 완료되고, 프로젝트 루트에 .env와 hot-updater.config.ts 파일이 생성된다.
 
 ## 3. 프로젝트 configuration
 
