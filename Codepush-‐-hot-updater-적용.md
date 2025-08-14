@@ -166,7 +166,7 @@ https://hot-updater.dev/guide/providers/2_cloudflare
 
 ## 5. JS 번들 배포
 
-`hot-updater` deploy 시에 이전 fingerprint와 비교하는 과정을 거친다.
+`hot-updater` deploy 시에 현재의 네이티브 코드를 해시하여 현재 생성되어 있는 fingerprint와 동일한지 판별하는 과정을 거친다(만약 생성되어 있는 현재의 fingerprint가 네이티브 코드를 해시한 값과 일치하지 않는다면, 현재의 fingerprint가 stale하다는 의미이므로 deploy가 거부된다).
 때문에 첫 1회 수동으로 fingerprint를 생성해주어야 한다.
 
 새로운 fingerprint를 생성한 후에는, fingerprint와 네이티브 코드 사이의 정합성을 위해 반드시 앱을 리빌드해주어야 한다. 그렇지 않으면 앱 바이너리에 새로운 fingerprint가 반영되지 않는다.
