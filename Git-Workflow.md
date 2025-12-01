@@ -67,17 +67,17 @@ docs/ | 문서 작업
 <pre><code>chore: 린트 적용 및 번역 텍스트 추가
 </code></pre>
 <hr>
-<h2>PR, MR 규칙</h2>
-<h3>1. MR 생성 규칙</h3>
+<h2>PR 규칙</h2>
+<h3>1. PR 생성 규칙</h3>
 <ul>
-<li>모든 작업 브랜치는 <strong>반드시 MR을 통해 dev 또는 main에 머지</strong>한다.</li>
+<li>모든 작업 브랜치는 <strong>반드시 PR을 통해 dev 또는 main에 머지</strong>한다.</li>
 <li>dev, main은 protected branch로 관리 → 직접 푸시 금지.</li>
 </ul>
-<h3>2. MR 대상 브랜치</h3>
+<h3>2. PR 대상 브랜치</h3>
 <ul>
-<li>일반 작업: <code>feature/*</code>, <code>fix/*</code>, <code>refactor/*</code>, <code>chore/*</code> → <strong>dev</strong>로 MR</li>
-<li>릴리즈: <code>release/x.y.z</code> → 검증 후 <strong>main</strong>으로 MR</li>
-<li>핫픽스: <code>hotfix/*</code> → <strong>main</strong>에 MR + 동기화를 위해 dev에도 반영</li>
+<li>일반 작업: <code>feature/*</code>, <code>fix/*</code>, <code>refactor/*</code>, <code>chore/*</code> → <strong>dev</strong>로 PR</li>
+<li>릴리즈: <code>release/x.y.z</code> → 검증 후 <strong>main</strong>으로 PR</li>
+<li>핫픽스: <code>hotfix/*</code> → <strong>main</strong>에 PR + 동기화를 위해 dev에도 반영</li>
 </ul>
 <h3>3. PR 제목/설명 포맷</h3>
 <p>Github Actions의 “PR Title lint” workflow를 통해 PR 제목 형식을 자동으로 검증한다. PR 작성 시 해당 workflow를 통과하였는지 확인 요망.</p>
