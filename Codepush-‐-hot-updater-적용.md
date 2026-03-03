@@ -15,7 +15,7 @@
 
 요약하면 MS의 CodePush(정확히는 App Center) 지원 종료에 대응하기 위해 대체재를 탐색하고, 결국 직접 CodePush를 위한 인프라를 구축하게 되기까지의 여정을 담은 내용이다.
 
-글쓴 분은 회사에서 aws를 사용하는데, 당시에 `hot-updater`가 supabase, cloudflare만 옵션으로 제공하고 있어 `hot-updater`를 사용하지 않으셨다. 
+글쓴 분은 사내에서 aws를 사용하는데, 당시에 `hot-updater`가 supabase, cloudflare만 옵션으로 제공하고 있어 `hot-updater`를 사용하지 않으셨다. 
 
 하지만 내 경우에는 그러한 제약이 없기에 이 `hot-updater`를 더 자세히 알아보고자 했다.
 
