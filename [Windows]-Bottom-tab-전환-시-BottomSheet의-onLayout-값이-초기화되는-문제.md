@@ -45,7 +45,6 @@ ref에 저장되어 있어야 할 값이 초깃값으로 대체되고 있으므�
 ```tsx
   // BottomSheet.tsx
   useEffect(() => {
-    ...
     return () => {
       animationInstance.stop();
       Alert.alert('Component has unmounted');
