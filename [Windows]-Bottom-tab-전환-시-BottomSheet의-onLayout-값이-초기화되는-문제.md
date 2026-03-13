@@ -21,7 +21,6 @@ const BottomSheet = ({ ... }) => {
     ],
   };  
 
-  ...
   return (
     <Backdrop>
       <Animated.View
